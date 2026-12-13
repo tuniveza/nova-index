@@ -4,8 +4,9 @@
 
 # Nova Index
 
-**Everything the Nova suite remembers, in one place.**<br>
-Browse it, watch it grow, fix a line, and say yes or no to what's been learned about customers.
+**Everything the Nova suite remembers, in one place.**\
+Browse it, watch it grow and fix a line.\
+Say yes or no to what's been learned about customers.
 
 [![PWA](https://img.shields.io/badge/PWA-installable-5A0FC8?logo=pwa&logoColor=white)](app/manifest.webmanifest)
 [![Vanilla JS](https://img.shields.io/badge/Vanilla-JS-F7DF1E?logo=javascript&logoColor=black)](app/memory.js)
@@ -17,11 +18,16 @@ Browse it, watch it grow, fix a line, and say yes or no to what's been learned a
 
 ---
 
-Every Nova app hands its conversations to one shared memory. A tiny set of tagged, one-line
-facts comes out, kept in small files by subject. Before replying, each app reads back only the
-few files that matter for that turn. Nova Index is the window onto that memory.
+Every Nova app hands its conversations to one shared memory.\
+A tiny set of tagged, one-line facts comes out.\
+They are kept in small files by subject.\
+Before replying, each app reads back only the files it needs.\
+Those are the few that matter for that turn.\
+Nova Index is the window onto that memory.
 
-> The test for every fact: **"Would this still be true and useful in three months?"** If not, it isn't kept.
+> The test for every fact:\
+> **"Would this still be true and useful in three months?"**\
+> If not, it isn't kept.
 
 All the pictures here use made-up files and people.
 
@@ -34,10 +40,13 @@ All the pictures here use made-up files and people.
 
 ### Browse
 
-Studio, staff and customer files as cards, grouped by who they're about, with counts at the
-top (tap one to jump to it). The **scope chips** (All, Studio, Staff, Customers) narrow it
-down, and **search** looks through names, aliases, owners and descriptions, and inside the
-facts themselves: a card shows the line that matched, with your words lit up.
+Studio, staff and customer files show as cards.\
+They are grouped by who they're about.\
+Counts sit at the top: tap one to jump to it.\
+The **scope chips** (All, Studio, Staff, Customers) narrow it down.\
+**Search** looks through names, aliases, owners and descriptions.\
+It looks inside the facts themselves too.\
+A card shows the line that matched, with your words lit up.\
 **+ New file** starts one by hand.
 
 <table>
@@ -47,16 +56,20 @@ facts themselves: a card shows the line that matched, with your words lit up.
   </tr>
   <tr>
     <td><sub><b>Search</b> finds facts, not just file names.</sub></td>
-    <td><sub><b>An open file</b>: each fact with its tag pill, ready to edit.</sub></td>
+    <td><sub><b>An open file</b>: each fact with its tag pill.<br>Each is ready to edit.</sub></td>
   </tr>
 </table>
 
 ### Edit, safely
 
-Open a file to change, add or delete a fact (and its tag), its description (the line the apps
-use to decide whether to read it) or its aliases. **Save** only goes through if nobody else has
-saved the file since you opened it. If someone has, you see both versions side by side, with
-the differences lit up, and can put your edit on top of theirs in one tap, or keep theirs.
+Open a file to change, add or delete a fact and its tag.\
+You can also change its aliases and its description.\
+The apps use the description to decide whether to read a file.\
+**Save** only goes through if nobody else has saved the file.\
+That means nobody since you opened it.\
+If someone has, you see both versions side by side.\
+The differences are lit up.\
+One tap puts your edit on top of theirs, or keeps theirs.
 
 <p align="center"><img src="docs/media/conflict.jpg" alt="The conflict panel: 'This file changed since you opened it', their version beside your edit with the changed lines highlighted, and the buttons 'Use the latest and re-apply my edit' and 'Keep theirs, drop mine'" width="760"></p>
 
@@ -68,18 +81,23 @@ the differences lit up, and can put your edit on top of theirs in one tap, or ke
     <td width="50%"><img src="docs/media/approve.jpg" alt="Approve: three facts learned from customer chats, each with Approve, Edit and Reject" width="100%"></td>
   </tr>
   <tr>
-    <td><sub><b>Live</b>: what the suite just learned, and which app learned it.</sub></td>
-    <td><sub><b>Approve</b>: nothing about a customer is kept until someone says yes.</sub></td>
+    <td><sub><b>Live</b>: what the suite just learned.<br>It shows which app learned it.</sub></td>
+    <td><sub><b>Approve</b>: customer facts need a yes.<br>Until then, they are not kept.</sub></td>
   </tr>
 </table>
 
-- **Live** shows what the suite has just learned, and which app learned it (NovaBot, Nova
-  Agent, Nova Hub, Nova Index). It checks every 20 seconds while it's on screen, and anything
-  new glows as it arrives. Tap a row to open the file.
-- **Approve** holds facts learned from customers. One tap approves, edits or rejects each one.
+- **Live** shows what the suite has just learned.\
+  It shows which app learned it too.\
+  The apps are NovaBot, Nova Agent, Nova Hub and Nova Index.\
+  It checks every 20 seconds while it's on screen.\
+  Anything new glows as it arrives.\
+  Tap a row to open the file.
+- **Approve** holds facts learned from customers.\
+  One tap approves, edits or rejects each one.\
   Nothing about a customer is kept without a person saying yes.
-- **Options**: the theme (shared with Nova Hub), sound effects, refresh everything, open Nova
-  Hub and sign out. It installs as an app, with the suite's cosmic "I".
+- **Options**: the theme (shared with Nova Hub) and sound effects.\
+  Refresh everything, open Nova Hub and sign out.\
+  It installs as an app, with the suite's cosmic "I".
 
 ## How the memory works
 
@@ -91,44 +109,53 @@ the differences lit up, and can put your edit on top of theirs in one tap, or ke
 
 | | |
 |---|---|
-| **Scopes** | `studio` (shared, including `public`, which customers may be told), `staff` (one set per staff member), `customer` (one set per client: their email, or a website chat until it's known) |
-| **Paths** | `studio`, `public`, `profile`, `people/<name>`, `topics/<subject>`, `areas/<name>` |
-| **Learning** | In the background, so no reply ever waits. A small model pulls out only durable facts; each file is then rewritten with them folded in, never just added to. Files past about 3 KB are condensed. Card, bank and ID numbers are never kept. |
-| **Reading** | Each turn loads the studio file and the person's profile, plus at most three other files whose description or aliases match, within a budget of about 800 tokens |
-| **Saving** | Every write carries the version it was based on; a clash returns the current file instead of overwriting it |
+| **Scopes** | `studio`: shared.<br>It includes `public`, which customers may be told.<br>`staff`: one set per staff member.<br>`customer`: one set per client.<br>That is their email, or a website chat until it's known. |
+| **Paths** | `studio`, `public`, `profile`<br>`people/<name>`, `topics/<subject>`<br>`areas/<name>` |
+| **Learning** | In the background, so no reply ever waits.<br>A small model pulls out only durable facts.<br>Each file is then rewritten with them folded in.<br>It is never just added to.<br>Files past about 3 KB are condensed.<br>Card, bank and ID numbers are never kept. |
+| **Reading** | Each turn loads the studio file.<br>It loads the person's profile too.<br>It adds up to three more files.<br>Their description or aliases must match.<br>All within a budget of about 800 tokens. |
+| **Saving** | Every write carries the version it was based on.<br>A clash returns the current file.<br>Nothing is overwritten. |
 
 **Who sees what** is decided by the server, never by the app asking:
 
 | Who | What they can see |
 |---|---|
-| Nova Agent (its key) | The studio's memory and staff memory; never customers' |
-| The website's NovaBot | Only that customer's own file and the public studio facts |
-| Nova Hub and Nova Index, signed in | Everything, including approvals |
-| Staff signed in with [Nova Portal](https://github.com/tuniveza/nova-portal) | Staff who aren't admins: the studio's memory and their own; admins: everything |
+| Nova Agent (its key) | The studio's memory and staff memory.<br>Never customers'. |
+| The website's NovaBot | Only that customer's own file.<br>The public studio facts too. |
+| Nova Hub and Nova Index<br>(signed in) | Everything, including approvals |
+| Staff signed in with<br>[Nova Portal](https://github.com/tuniveza/nova-portal) | Staff: the studio's memory and their own.<br>Admins: everything. |
 
-Nova Index signs in with **Nova Portal**, the suite's one sign-in ("✦ Sign in with Nova
-Portal"), so each person sees what's theirs to see. The studio's shared Nova Hub password
-still works too, and sees everything.
+Nova Index signs in with **Nova Portal**, the suite's one sign-in.\
+The button says "✦ Sign in with Nova Portal".\
+So each person sees what's theirs to see.\
+The studio's shared Nova Hub password still works too.\
+It sees everything.
 
-The memory engine runs on Nova Bot's worker (`src/memory/` in
-[nova-bot](https://github.com/tuniveza/nova-bot)): the store, extraction and the API. The
-memories live in its database, never in git. The full design is in [docs/spec.md](docs/spec.md).
+The memory engine runs on Nova Bot's worker.\
+That is the store, extraction and the API.\
+It lives in `src/memory/` in [nova-bot](https://github.com/tuniveza/nova-bot).\
+The memories live in its database, never in git.\
+The full design is in [docs/spec.md](docs/spec.md).
 
 ## Where it runs
 
-| Where | Address | What you can see |
-|---|---|---|
-| Nova Hub (signed in) | `https://novacane-worker.novacane-studio.workers.dev/app/memory/` | Everything, including approvals |
-| Nova Agent (studio computer) | `http://localhost:4545/app/memory/` (inside Nova Agent's viewer) | Studio and staff memory; approvals open in Nova Hub |
+| Where | What you can see |
+|---|---|
+| **Nova Hub** (signed in)<br>[/app/memory/](https://novacane-worker.novacane-studio.workers.dev/app/memory/)<br>On Nova Bot's worker. | Everything.<br>Approvals too. |
+| **Nova Agent** (studio computer)<br>`localhost:4545/app/memory/`<br>Inside Nova Agent's viewer. | Studio and staff memory.<br>Approvals open in Nova Hub. |
 
-This folder is the only real copy of the app. Nova Bot copies `app/` into its
-`public/app/memory/` on every deploy and local run (`scripts/sync-apps.mjs`, wrangler's build
-step). [Nova Agent](https://github.com/tuniveza/nova-agent) serves it straight from here, and
-reaches the memory through its own key.
+This folder is the only real copy of the app.\
+Nova Bot copies `app/` into its `public/app/memory/`.\
+It does this on every deploy and local run.\
+It uses `scripts/sync-apps.mjs`, wrangler's build step.\
+[Nova Agent](https://github.com/tuniveza/nova-agent) serves it straight from here.\
+It reaches the memory through its own key.
 
-The page talks only to `/app/api/memory/` on its own site (`index`, `file`, `pending`,
-`stats`), so it needs no settings of its own. To try it locally, run Nova Bot's worker
-(`npm run dev` in `novacane-worker`) and open `/app/memory/`, or open it inside Nova Agent.
+The page talks only to `/app/api/memory/` on its own site.\
+It uses `index`, `file`, `pending` and `stats`.\
+So it needs no settings of its own.\
+To try it locally, run Nova Bot's worker.\
+That is `npm run dev` in `novacane-worker`.\
+Then open `/app/memory/`, or open it inside Nova Agent.
 
 ## Project layout
 
@@ -146,11 +173,11 @@ docs/media/             README images
 | Project | What it is |
 |---|---|
 | [nova-suite](https://github.com/tuniveza/nova-suite) | The Nova suite: an overview of every project |
-| [nova-bot](https://github.com/tuniveza/nova-bot) | The website chat assistant, Nova Hub, and the memory engine |
-| [nova-agent](https://github.com/tuniveza/nova-agent) | The chat and planner on the studio computer, and the Acuity helper |
-| **[nova-index](https://github.com/tuniveza/nova-index)** | This repo: everything the suite remembers, browsable |
+| [nova-bot](https://github.com/tuniveza/nova-bot) | The website chat assistant and Nova Hub.<br>The memory engine too. |
+| [nova-agent](https://github.com/tuniveza/nova-agent) | The chat and planner on the studio computer.<br>The Acuity helper too. |
+| **[nova-index](https://github.com/tuniveza/nova-index)** | This repo: everything the suite remembers. |
 | [nova-club](https://github.com/tuniveza/nova-club) | Members' Android app |
 | [nova-calendar](https://github.com/tuniveza/nova-calendar) | A cosmic calendar of note cards and day cards |
-| [nova-notes](https://github.com/tuniveza/nova-notes) | A note editor that writes from the centre outwards |
+| [nova-notes](https://github.com/tuniveza/nova-notes) | Notes that grow from the centre outwards |
 | [nova-observatory](https://github.com/tuniveza/nova-observatory) | A dashboard of every project |
-| [nova-portal](https://github.com/tuniveza/nova-portal) | One sign-in for the suite, and a planet for everyone |
+| [nova-portal](https://github.com/tuniveza/nova-portal) | One sign-in for the suite.<br>A planet for everyone. |
